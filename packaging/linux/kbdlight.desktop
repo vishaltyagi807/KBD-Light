@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=KbdLight
+Comment=Keyboard lighting controller
+Exec=/usr/bin/kbdlight-gui
+Icon=kbdlight
+StartupWMClass=kbdlight
+Categories=Settings;HardwareSettings;

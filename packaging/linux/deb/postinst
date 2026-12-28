@@ -1,0 +1,48 @@
+#!/bin/sh
+# Sets up permissions and, on HP Omen/Victus laptops, the keyboard driver.
+# Driver problems are reported but never fail the installation.
+set -e
+[ "$1" = configure ] || exit 0
+
+NAME=hp-rgb-lighting
+VERSION=2.8.2
+ROOT=${DPKG_ROOT:-}
+dmi() { cat "$ROOT/sys/class/dmi/id/$1" 2>/dev/null || true; }
+
+udevadm control --reload 2>/dev/null && udevadm trigger -s leds -c add 2>/dev/null || true
+
+case "$(dmi sys_vendor):$(dmi product_name)" in
+	HP:*Victus* | HP:*OMEN* | HP:*Omen*) ;;
+	*) exit 0 ;;
+esac
+# On board 8EDF, asking the firmware about the keyboard cuts power to hardware.
+[ "$(dmi board_name)" != 8EDF ] || exit 0
+
+if [ -z "$(dkms status -m $NAME -v $VERSION)" ]; then
+	dkms add -m $NAME -v $VERSION || true
+fi
+if ! dkms install -m $NAME -v $VERSION -k "$(uname -r)" --force; then
+	echo "kbdlight: the keyboard driver did not build. Check that linux-headers-$(uname -r) is installed, then run: sudo dpkg-reconfigure kbdlight" >&2
+	exit 0
+fi
+
+mkdir -p "$ROOT/etc/modules-load.d"
+echo $NAME >"$ROOT/etc/modules-load.d/$NAME.conf"
+
+# Secure Boot only loads modules signed with an enrolled key. This asks for a
+# one-time password when the key still has to be enrolled.
+if command -v update-secureboot-policy >/dev/null; then
+	update-secureboot-policy --enroll-key || true
+fi
+
+if ! modprobe $NAME 2>/dev/null; then
+	cat <<MSG
+
+kbdlight: the keyboard driver is installed but cannot load yet (Secure Boot).
+Reboot, and on the blue screen choose: Enroll MOK > Continue > Yes, then enter
+your password. If you were not asked for one, first run:
+  sudo mokutil --import /var/lib/shim-signed/mok/MOK.der
+
+MSG
+fi
+exit 0

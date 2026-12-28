@@ -1,0 +1,2 @@
+# Lets members of the plugdev group control keyboard backlight LEDs.
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="*kbd*backlight*", RUN+="/bin/sh -c 'for f in brightness multi_intensity; do [ -e /sys%p/$$f ] && chgrp plugdev /sys%p/$$f && chmod g+w /sys%p/$$f; done'"

@@ -1,0 +1,12 @@
+Package: kbdlight
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0, dkms, pkexec | policykit-1
+Suggests: openrgb
+Recommends: linux-headers-generic-hwe-24.04 | linux-headers-generic, mokutil
+Maintainer: KbdLight <kbdlight@localhost>
+Description: Keyboard lighting controller
+ Controls laptop keyboard backlights. On HP Omen and Victus laptops the package
+ also builds and installs the hp-rgb-lighting kernel driver.

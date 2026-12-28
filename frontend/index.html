@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KbdLight</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="">
+      <div><h1>KbdLight</h1><p id="subtitle">Looking for your keyboard…</p></div>
+    </div>
+    <div class="actions">
+      <select id="device" aria-label="Keyboard" hidden></select>
+      <button id="rescan">Rescan</button>
+      <button id="quit" class="danger" title="Stops effects and closes KbdLight">Quit</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div id="keyboard" aria-hidden="true"></div>
+      <div class="stagebar">
+        <span id="kind" class="pill">Preview</span>
+        <button id="detect" class="ghost" hidden>Detect zones</button>
+      </div>
+    </section>
+
+    <section id="question" class="card wide" hidden>
+      <h2>Look at your keyboard. What do you see?</h2>
+      <div class="row">
+        <button data-layout="multi">Different colours in different areas</button>
+        <button data-layout="single">One colour everywhere</button>
+        <button data-layout="white">Only white light</button>
+        <button data-layout="">Nothing changed</button>
+      </div>
+    </section>
+
+    <section id="notesCard" class="card wide warn" hidden>
+      <h2 id="notesTitle">No controllable keyboard found</h2>
+      <p id="notesHint">The preview changes nothing on your hardware.</p>
+      <ul id="notes"></ul>
+      <button id="setup" hidden>Set up my keyboard</button>
+    </section>
+
+    <section class="card wide">
+      <h2>Effect</h2>
+      <div id="effects" class="effects" role="radiogroup" aria-label="Effect"></div>
+    </section>
+
+    <section id="colorCard" class="card">
+      <h2>Colour</h2>
+      <div id="zones" class="row"></div>
+      <div id="swatches" class="swatches"></div>
+    </section>
+
+    <section class="card">
+      <h2>Adjust</h2>
+      <label class="slider"><span>Brightness</span><output id="brightnessOut"></output>
+        <input id="brightness" type="range" min="0" max="100"></label>
+      <label id="speedRow" class="slider"><span>Speed</span><output id="speedOut"></output>
+        <input id="speed" type="range" min="1" max="10"></label>
+    </section>
+  </main>
+
+  <footer>
+    <label class="switch"><input id="autostart" type="checkbox"><i></i>Start at login</label>
+    <p id="status" role="status"></p>
+    <button id="stop">Stop effect</button>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
